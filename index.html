@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image2Map Kommando Generator</title>
+
+    <style>
+        body {
+            text-align: center;
+            display: grid;
+
+            gap: 30px;
+        }
+
+        .textbox {
+            width: 100%;
+        }
+
+        #url {
+            width: 50%;
+        }
+
+        #output {
+            width: 70%;
+        }
+
+        #options {
+            display: grid;
+        }
+
+        #options .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            font-size: large;
+        }
+
+        #options * {
+            font-size: large;
+        }
+
+        #btn_gen {
+            font-size: x-large;
+        }
+
+        #preview {
+            display: grid;
+            grid-template-columns: repeat(var(--columns), 50px);
+            grid-template-rows: repeat(var(--rows), 50px);
+            gap: 10px;
+
+            justify-self: center;
+        }
+
+        .cell {
+            width: 50px;
+            height: 50px;
+            background-image: url("./item_frame.png");
+            background-size: cover;
+        }
+
+        .cell-map {
+            background-image: url("./item_frame_map.png");
+        }
+
+        #output_container{
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Image2Map Kommando Generator</h1>
+    <div class="textbox">
+        <label for="url">
+            <h3>Länk till bild:</h3>
+        </label>
+        <input type="text" id="url" name="url">
+    </div>
+
+    <div id="options">
+        <h3>Antal Item Frames:</h3>
+        <div class="container">
+            <div>
+                <label for="width">Bred</label>
+                <input name="width" id="width" value="1" type="number" max="8" min="1">
+            </div>
+            <div>
+                <label for="height">Hög</label>
+                <input name="height" id="height" value="1" type="number" max="8" min="1">
+            </div>
+
+            <div>
+                <label for="dither">Dither</label>
+                <input name="dither" id="dither" type="checkbox" checked>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <button id="btn_gen">Generera Kommando</button>
+    </div>
+
+    <div id="output_container">
+        <h3>Kopiera och klistra in kommandot nedan i Minecraft-chatten:</h3>
+        <div class="textbox">
+            <button id="btn_copy">Kopiera</button>
+            <input id="output" type="text" disabled>
+        </div>
+
+        <h3>Placera kartan (eller bundle) i vänstra hörnet:</h3>
+        <div id="preview">
+        </div>
+    </div>
+</body>
+<script>
+    const btn_gen = document.getElementById("btn_gen")
+
+    btn_gen.addEventListener('click', () => {
+        const width = document.getElementById("width").value
+        const height = document.getElementById("height").value
+        const output = document.getElementById("output")
+        const dither = document.getElementById("dither").checked ? "dither" : "none"
+        const preview = document.getElementById("preview");
+        const output_container = document.getElementById("output_container")
+
+        let url = document.getElementById("url").value
+
+        if (url.trim() == "") {
+            url = "https://i.postimg.cc/0yrJ9qyZ/mrpp.png"
+        }
+
+        preview.innerHTML = ""
+        preview.style.setProperty("--columns", width);
+        preview.style.setProperty("--rows", height);
+
+        output_container.style.display = "grid"
+
+        for (let row = 0; row < height; row++) {
+            for (let column = 0; column < width; column++) {
+                const cell = document.createElement("div");
+                cell.classList.add("cell");
+                if (row == 0 && column == 0) {
+                    cell.classList.add("cell-map");
+                }
+
+                preview.appendChild(cell);
+            }
+        }
+
+        output.value = `/image2map create ${width * 128} ${height * 128} ${dither} ${url}`
+    })
+
+    const btn_copy = document.getElementById("btn_copy")
+    btn_copy.addEventListener('click', () => {
+        navigator.clipboard.writeText(document.getElementById("output").value)
+    })
+
+</script>
+
+</html>
