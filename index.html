@@ -74,6 +74,17 @@
         #output_container {
             display: none;
         }
+
+        #btn_sida {
+            width: fit-content;
+            justify-self: center;
+            font-size: large;
+        }
+
+        #iframe {
+            display: none;
+            justify-self: center;
+        }
     </style>
 </head>
 
@@ -122,8 +133,8 @@
     </div>
 
     <h3>Om du vill ladda upp en bild, använd sidan nedan och kopiera länken:</h3>
-    <iframe src="https://tmpfiles.org/" width="100%"
-        height="650" style="border:0"></iframe>
+    <button id="btn_sida">Visa sida</button>
+    <iframe id="iframe" src="https://pic2url.com/" width="70%" height="650"></iframe>
 </body>
 <script>
     const btn_gen = document.getElementById("btn_gen")
@@ -168,6 +179,22 @@
         navigator.clipboard.writeText(document.getElementById("output").value)
     })
 
+
+
+    document.getElementById("btn_sida").addEventListener("click", () => {
+        const btn_sida = document.getElementById("btn_sida")
+        const iframe = document.getElementById("iframe")
+
+        if (btn_sida.textContent === "Visa sida") {
+            iframe.style.display = "unset"
+            btn_sida.textContent = "Dölj sida"
+            return
+        }
+
+        iframe.style.display = "none"
+        btn_sida.textContent = "Visa sida"
+    })
+    
 </script>
 
 </html>
