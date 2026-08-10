@@ -60,6 +60,11 @@
             justify-self: center;
         }
 
+        #preview_img {
+            justify-self: center;
+            margin-top: 20px;
+        }
+
         .cell {
             width: 50px;
             height: 50px;
@@ -131,6 +136,8 @@
         <h3>Placera kartan (eller bundle) i vänstra hörnet:</h3>
         <div id="preview">
         </div>
+        <img id="preview_img" src="" alt="">
+        <p>!OBS! Ovan visar enbart proportioner, inte färger och dithering</p>
     </div>
 
     <h3>Om du vill ladda upp en bild, använd sidan nedan och kopiera länken:</h3>
@@ -146,6 +153,7 @@
         const output = document.getElementById("output")
         const dither = document.getElementById("dither").checked ? "dither" : "none"
         const preview = document.getElementById("preview");
+        const preview_img = document.getElementById("preview_img");
         const output_container = document.getElementById("output_container")
 
         let url = document.getElementById("url").value
@@ -171,6 +179,11 @@
                 preview.appendChild(cell);
             }
         }
+
+        preview_img.setAttribute('src', url)
+        preview_img.width = preview.offsetWidth
+        preview_img.height = preview.offsetHeight
+
 
         output.value = `/image2map create ${width * 128} ${height * 128} ${dither} ${url}`
     })
