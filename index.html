@@ -102,11 +102,12 @@
         <div class="container">
             <div>
                 <label for="width">Bred</label>
-                <input name="width" id="width" value="2" type="number" max="8" min="1">
+                <input name="width" id="width" value="2" type="number" min="1" max="8" onkeydown="return false;">
             </div>
             <div>
                 <label for="height">Hög</label>
-                <input name="height" id="height" value="2" type="number" max="8" min="1">
+                <input name="height" id="height" value="2" type="number" max="8" min="1" onkeydown="return false;"
+                    onpaste="return false;">
             </div>
 
             <div>
@@ -194,7 +195,7 @@
         iframe.style.display = "none"
         btn_sida.textContent = "Visa sida"
     })
-    
+
 </script>
 
 </html>
