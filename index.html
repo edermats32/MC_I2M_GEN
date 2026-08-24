@@ -143,6 +143,9 @@
     <h3>Om du vill ladda upp en bild, använd sidan nedan och kopiera länken:</h3>
     <button id="btn_sida">Visa sida</button>
     <iframe id="iframe" src="https://pic2url.com/" width="70%" height="650"></iframe>
+    <h3>Om den sidan inte fungerar, testa den här istället:</h3>
+    <button id="btn_sida_alt">Visa alternativ sida</button>
+    <iframe id="iframe_alt" src="https://phototourl.com" width="70%" height="650"></iframe>
 </body>
 <script>
     const btn_gen = document.getElementById("btn_gen")
@@ -208,6 +211,22 @@
         iframe.style.display = "none"
         btn_sida.textContent = "Visa sida"
     })
+
+    
+    document.getElementById("btn_sida_alt").addEventListener("click", () => {
+        const btn_sida_alt = document.getElementById("btn_sida_alt")
+        const iframe_alt = document.getElementById("iframe_alt")
+
+        if (btn_sida_alt.textContent === "Visa sida") {
+            iframe_alt.style.display = "unset"
+            btn_sida_alt.textContent = "Dölj sida"
+            return
+        }
+
+        iframe_alt.style.display = "none"
+        btn_sida_alt.textContent = "Visa sida"
+    })
+
 
 </script>
 
